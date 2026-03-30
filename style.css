@@ -1,0 +1,585 @@
+:root {
+    --bg: #02040a;
+    --blue: #7dd3fc;
+    --purple: #c084fc;
+    --pink: #f472b6;
+    --white: #ffffff;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; cursor: none; }
+
+body {
+    background-color: var(--bg);
+    color: var(--white);
+    font-family: 'Outfit', sans-serif;
+    overflow: hidden;
+    height: 100vh;
+}
+
+/* Aurora Background 10% Opacity */
+.aurora {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: linear-gradient(217deg, rgba(125, 211, 252, .1), rgba(0,0,0,0) 70.71%),
+                linear-gradient(127deg, rgba(192, 132, 252, .1), rgba(0,0,0,0) 70.71%),
+                linear-gradient(336deg, rgba(244, 114, 182, .1), rgba(0,0,0,0) 70.71%);
+    z-index: -2;
+    filter: blur(50px);
+}
+
+#canvas-webgl { position: fixed; inset: 0; z-index: -1; }
+
+/* 360 Parallax Wrapper */
+.main-wrapper {
+    transition: transform 0.2s ease-out;
+    width: 100%; height: 100%;
+}
+
+/* Gradient Text Effect */
+.gradient-text {
+    background: linear-gradient(90deg, var(--blue), var(--purple), var(--pink), var(--blue));
+    background-size: 300% auto;
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: moveGradient 4s linear infinite;
+}
+
+@keyframes moveGradient {
+    to { background-position: 300% center; }
+}
+
+/* Star Cursor */
+#cursor-follower {
+    width: 10px; height: 10px;
+    background: white;
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+    box-shadow: 0 0 15px 5px rgba(255,255,255,0.3);
+    transition: transform 0.1s ease;
+}
+
+/* Better Transitions */
+.stage {
+    display: none;
+    height: 100vh;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.stage.active {
+    display: flex;
+    opacity: 1;
+}
+
+.glass-morph {
+    background: rgba(255, 255, 255, 0.02);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 3.5rem; border-radius: 40px;
+    text-align: center;
+    box-shadow: 0 0 40px rgba(0,0,0,0.5);
+}
+
+/* Photo Portal */
+.photo-portal {
+    position: relative;
+    width: 200px; height: 200px;
+    margin-bottom: 2rem;
+}
+
+.inner-photo {
+    width: 100%; height: 100%;
+    object-fit: cover; border-radius: 50%;
+    border: 2px solid var(--purple);
+}
+
+.glow-ring {
+    position: absolute; inset: -10px;
+    border: 2px dashed var(--blue);
+    border-radius: 50%;
+    animation: spin 10s linear infinite;
+}
+
+/* Import Font Handwriting Tambahan */
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Caveat:wght@500&display=swap');
+
+.handwriting {
+    font-family: 'Dancing Script', cursive !important;
+    font-size: 3rem !important;
+}
+
+/* Font Kaligrafi & Global Fade */
+.handwriting-calligraphy {
+    font-family: 'Great Vibes', cursive;
+    font-size: 4.5rem;
+    padding: 10px;
+    line-height: 1.2;
+}
+
+/* Animasi Gradasi Bergerak pada Font */
+.moving-gradient-text {
+    background: linear-gradient(90deg, #7dd3fc, #f472b6, #c084fc, #7dd3fc);
+    background-size: 200% auto;
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shine 3s linear infinite;
+}
+
+@keyframes shine {
+    to { background-position: 200% center; }
+}
+
+/* Base Stage Transition (Fade In/Out) */
+.stage {
+    display: none;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 1s ease, transform 1s ease;
+}
+
+.stage.active {
+    display: flex;
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* SATU STYLE UNTUK SEMUA TOMBOL BIAR TIMBUL */
+.cta-pulse, #dodge-btn, .cosmic-btn {
+    position: relative;
+    display: inline-block;
+    padding: 18px 50px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: white;
+    background: linear-gradient(145deg, #2a1a4a, #1f1235); /* Warna dasar timbul */
+    border-radius: 100px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    cursor: pointer;
+    overflow: hidden;
+    
+    /* Transition halus biar pas timbul nggak kaget */
+    transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+    
+    /* Bayangan Bawah (Bikin efek tinggi/timbul) */
+    box-shadow: 0 6px 0px #150a26, /* Bagian 'tebal' tombol */
+                0 10px 20px rgba(0, 0, 0, 0.4); /* Bayangan ke lantai */
+}
+
+/* EFEK HOVER (MAKIN TIMBUL) */
+.cta-pulse:hover, #dodge-btn:hover, .cosmic-btn:hover {
+    transform: translateY(-3px); /* Naik dikit */
+    background: linear-gradient(145deg, #35215e, #261642);
+    
+    /* Bayangan bawah makin tebal */
+    box-shadow: 0 8px 0px #150a26, 
+                0 15px 25px rgba(0, 0, 0, 0.5);
+}
+
+/* EFEK ACTIVE (KETEKEN / MENDOK) */
+.cta-pulse:active, #dodge-btn:active, .cosmic-btn:active {
+    transform: translateY(4px); /* Turun pas diteken */
+    
+    /* Bayangan bawah hilang seolah nempel lantai */
+    box-shadow: 0 2px 0px #150a26, 
+                0 4px 10px rgba(0, 0, 0, 0.3);
+    
+    transition: all 0.1s;
+}
+
+/* SATU STYLE UNTUK SEMUA TOMBOL (YES & NOT NOW) */
+.cta-pulse, #dodge-btn {
+    position: relative;
+    padding: 14px 40px; /* Padding dikecilkan biar lebih sleek */
+    font-size: 0.9rem;   /* Font dikecilkan sesuai request */
+    font-weight: 600;
+    color: white;
+    background: rgba(255, 255, 255, 0.05); /* Transparan Mewah favoritmu */
+    border-radius: 100px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+    overflow: hidden;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    cursor: pointer;
+
+    /* Transition halus */
+    transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+
+    /* Efek Timbul (3D Shadow) */
+    /* Kita pakai bayangan yang sangat gelap (Deep Space) */
+    box-shadow: 0 5px 0px rgba(0, 0, 0, 0.6), 
+                0 10px 20px rgba(0, 0, 0, 0.4);
+}
+
+/* KHUSUS TOMBOL YES (Kasih Aksen Ungu Nebula Tipis) */
+.primary {
+    background: linear-gradient(145deg, rgba(192, 132, 252, 0.1), rgba(125, 211, 252, 0.1)) !important;
+    border: 1px solid rgba(192, 132, 252, 0.4) !important;
+    box-shadow: 0 5px 0px rgba(88, 28, 135, 0.5), 
+                0 10px 20px rgba(0, 0, 0, 0.4) !important;
+}
+
+/* EFEK HOVER (MAKIN TIMBUL) */
+.cta-pulse:hover, #dodge-btn:hover {
+    transform: translateY(-3px); /* Naik dikit */
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.4);
+    box-shadow: 0 8px 0px rgba(0, 0, 0, 0.7), 
+                0 15px 25px rgba(0, 0, 0, 0.5);
+}
+
+/* EFEK ACTIVE (KETEKEN / MENDOK) */
+.cta-pulse:active, #dodge-btn:active {
+    transform: translateY(3px); /* Turun pas diteken */
+    
+    /* Bayangan bawah 'kempes' seolah nempel lantai */
+    box-shadow: 0 2px 0px rgba(0, 0, 0, 0.8), 
+                0 4px 10px rgba(0, 0, 0, 0.3);
+    
+    transition: all 0.1s;
+}
+
+/* Shimmer Effect (Cahaya Lewat) tetap dipertahankan */
+.cta-pulse::before, #dodge-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.2),
+        transparent
+    );
+    transition: 0.5s;
+}
+
+.cta-pulse:hover::before, #dodge-btn:hover::before {
+    left: 100%;
+}
+
+.vert-text {
+    /* Batasi lebar teks agar otomatis turun ke bawah (vertikal) */
+    max-width: 300px; 
+    margin: 0 auto 2rem auto; /* Center alignment */
+    line-height: 1.6;
+    font-size: 1.2rem;
+    text-align: center; /* Biar tetap estetik di tengah */
+    word-wrap: break-word;
+    display: block;
+    white-space: pre-wrap; /* Menjaga baris baru jika ada */
+}
+
+/* Hilangkan kesan menuhin layar pada glass-morph */
+.glass-morph {
+    padding: 2rem;
+    max-width: 400px; /* Ukuran card yang lebih compact */
+    width: 90%;
+    margin: 0 auto;
+}
+
+
+/* CSS Khusus saat tombol Not Now mulai kabur */
+.is-moving {
+    position: fixed !important;
+    z-index: 9999;
+    transition: all 0.2s ease; /* Lebih cepat responnya saat loncat */
+}
+
+
+/* Garis Cahaya Berjalan (Shimmer Effect) */
+.cta-pulse::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.4),
+        transparent
+    );
+    transition: 0.5s;
+}
+/* Saat Hover, Cahaya Shimmer Lewat */
+.cta-pulse:hover::before {
+    left: 100%;
+}
+
+/* Typing Area Styling (Make it clean) */
+.typewriter {
+    font-family: 'Caveat', cursive;
+    font-size: 1.8rem;
+    min-height: 1.5em;
+    margin-bottom: 2rem;
+    color: var(--blue);
+}
+
+.run-away-fast {
+    /* Transisi lambat tapi akselerasi kencang buat kabur finale */
+    transition: all 1s cubic-bezier(0.6, -0.28, 0.735, 0.045) !important;
+}
+
+/* Tambahkan ini di CSS agar sejajar rapi */
+.btn-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap; /* Biar aman di layar HP */
+    margin-top: 20px;
+}
+
+/* music widget */
+.audio-widget {
+    margin-top: 30px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background: rgba(255, 255, 255, 0.05);
+    padding: 12px 25px;
+    border-radius: 100px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+    width: fit-content;
+    margin: 0 auto;
+}
+
+.audio-widget:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(125, 211, 252, 0.5);
+    box-shadow: 0 0 20px rgba(125, 211, 252, 0.2);
+}
+
+/* Container Batang Visualizer */
+.visualizer {
+    display: flex;
+    align-items: flex-end;
+    gap: 4px;
+    height: 18px;
+}
+
+.visualizer span {
+    width: 4px;
+    height: 40%;
+    background: #7dd3fc; /* Warna Star Blue */
+    border-radius: 2px;
+    opacity: 0.5;
+    transition: all 0.3s ease;
+}
+
+/* Animasi khusus saat musik PLAYING */
+.audio-widget.playing .visualizer span {
+    opacity: 1;
+    animation: bounce 0.8s ease-in-out infinite;
+    box-shadow: 0 0 8px #7dd3fc;
+}
+
+/* Variasi tinggi batang biar realistik */
+.audio-widget.playing .visualizer span:nth-child(1) { animation-delay: 0.1s; }
+.audio-widget.playing .visualizer span:nth-child(2) { animation-delay: 0.3s; }
+.audio-widget.playing .visualizer span:nth-child(3) { animation-delay: 0.2s; }
+.audio-widget.playing .visualizer span:nth-child(4) { animation-delay: 0.4s; }
+
+@keyframes bounce {
+    0%, 100% { height: 30%; }
+    50% { height: 100%; }
+}
+
+#status {
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    color: rgba(255, 255, 255, 0.7);
+    margin: 0;
+}
+
+/* eyebrow */
+.eyebrow {
+    display: block;
+    font-size: 0.8rem;
+    letter-spacing: 4px;
+    color: rgba(255, 255, 255, 0.6);
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    animation: fadeInWhisper 3s ease-in-out forwards;
+}
+
+@keyframes fadeInWhisper {
+    0% {
+        opacity: 0;
+        transform: translateY(10px);
+        filter: blur(5px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+    }
+}
+
+/* question */
+.title-sm {
+    font-family: 'Zeyada', cursive; /* Pastikan sudah import Google Font ini */
+    font-size: 3rem;
+    color: #ffffff;
+    text-shadow: 2px 2px 15px rgba(255, 255, 255, 0.3);
+    margin-bottom: 1.5rem;
+    text-align: center;
+}
+
+@keyframes shimmer {
+    0% { background-position: -200% center; }
+    100% { background-position: 200% center; }
+}
+
+.title-sm {
+    background: linear-gradient(90deg, #fff, #c084fc, #7dd3fc, #fff);
+    background-size: 200% auto;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shimmer 4s linear infinite;
+}
+
+#stage2 .glass-morph {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 300px;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* music bar */
+/* Container Utama Sidebar */
+.music-sidebar {
+    position: fixed;
+    left: 25px;
+    top: 25px;
+    width: 240px;
+    z-index: 1000;
+    perspective: 1000px; /* Buat efek kedalaman */
+}
+
+/* Kotak Dalam (Efek Glassmorphism) */
+.sidebar-inner {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 30px;
+    padding: 25px 15px;
+    box-shadow: 
+        0 20px 50px rgba(0, 0, 0, 0.5),
+        inset 0 0 20px rgba(255, 255, 255, 0.02);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Efek Hover di Seluruh Kotak */
+.music-sidebar:hover .sidebar-inner {
+    background: rgba(255, 255, 255, 0.06);
+    border-color: rgba(125, 211, 252, 0.3);
+    transform: scale(1.02);
+}
+
+.sidebar-header {
+    text-align: left;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.sidebar-header .eyebrow {
+    font-size: 0.6rem;
+    letter-spacing: 2px;
+    margin-bottom: 5px;
+    display: block;
+}
+
+/* List Lagu */
+.playlist-container {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-height: 400px; /* Batasi tinggi biar nggak bablas ke bawah */
+    overflow-y: auto;
+    padding-right: 5px;
+}
+
+/* Custom Scrollbar biar estetik (Nebula Style) */
+.playlist-container::-webkit-scrollbar {
+    width: 4px;
+}
+.playlist-container::-webkit-scrollbar-thumb {
+    background: rgba(125, 211, 252, 0.2);
+    border-radius: 10px;
+}
+
+.track-item {
+    padding: 12px 15px;
+    border-radius: 18px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: all 0.3s ease;
+    border: 1px solid transparent;
+}
+
+/* Hover & Active State */
+.track-item:hover {
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.track-item.active {
+    background: rgba(125, 211, 252, 0.1);
+    border: 1px solid rgba(125, 211, 252, 0.4);
+    box-shadow: 0 5px 15px rgba(125, 211, 252, 0.1);
+}
+
+.track-name {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--white);
+}
+
+.track-artist {
+    font-size: 0.7rem;
+    color: rgba(255, 255, 255, 0.5);
+}
+
+/* Animasi Batang Musik di Sidebar */
+.playing-bars {
+    display: flex;
+    gap: 2px;
+    height: 13px;
+    align-items: flex-end;
+}
+
+.playing-bars span {
+    width: 2px;
+    height: 100%;
+    background: var(--blue);
+    border-radius: 1px;
+    animation: bounce 0.8s infinite ease-in-out;
+}
+
+.playing-bars span:nth-child(2) { animation-delay: 0.2s; }
+.playing-bars span:nth-child(3) { animation-delay: 0.4s; }

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Midnight Infinity | </title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;600&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Zeyada&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="aurora"></div>
+    <canvas id="canvas-webgl"></canvas>
+    <div id="cursor-follower"></div>
+
+    <div class="audio-widget" onclick="toggleAudio()">
+        <div class="visualizer">
+            <span></span><span></span><span></span><span></span>
+        </div>
+        <p id="status">INITIATING COSMOS..</p>
+        <audio id="main-track" loop src="music.mp3"></audio>
+    </div>
+
+<div class="music-sidebar">
+    <div class="sidebar-inner">
+        <div class="sidebar-header">
+            <span class="eyebrow">Cosmic Radio</span>
+            <h4 class="gradient-text">PLAYLIST</h4>
+        </div>
+        
+        <div class="playlist-container">
+            <div class="track-item active" onclick="changeTrack(0)">
+                <div class="track-info">
+                    <span class="track-name">Starry Night</span>
+                    <span class="track-artist">Lofi Boy</span>
+                </div>
+                <div class="playing-bars">
+                    <span></span><span></span><span></span>
+                </div>
+            </div>
+
+            <div class="track-item" onclick="changeTrack(1)">
+                <div class="track-info">
+                    <span class="track-name">Midnight City</span>
+                    <span class="track-artist">Synth Wave</span>
+                </div>
+            </div>
+
+            <div class="track-item" onclick="changeTrack(2)">
+                <div class="track-info">
+                    <span class="track-name">Eternal Eclipse</span>
+                    <span class="track-artist">Ambient</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<section class="stage active" id="stage1">
+    <div class="glass-morph">
+        <span class="eyebrow">A cosmic whisper for...</span>
+        <h1 class="hero-name gradient-text">Nesya.</h1>
+        <div class="divider"></div>
+        <p class="typewriter vert-text" data-text="I looked at the stars tonight, and they all whispered your name. Ready to see why?"></p>
+        <button class="cta-pulse" onclick="goToStage(2)">Enter the Galaxy</button>
+    </div>
+</section>
+
+<section class="stage" id="stage2">
+    <div class="glass-morph">
+        <h2 class="title-sm gradient-text">Celestial Symmetry</h2>
+        <p class="typewriter vert-text" data-text="The universe is vast, but my favorite view is still just you. You are the gravity that holds my world together."></p>
+        <button class="cta-pulse" onclick="goToStage(3)">Deepen the Connection</button>
+    </div>
+</section>
+
+        <section class="stage" id="stage3">
+            <div class="glass-morph q-card">
+                <h2 class="title-sm">The Eternal Question</h2>
+                <p class="typewriter" data-text="Will you be the moon to my midnight? Be my always, Nesya?"></p>
+                <div class="btn-grid">
+                    <button class="cta-pulse primary" onclick="celebrate()">Yes, I Will</button>
+                    <button id="dodge-btn" class="cta-ghost" onmouseover="dodge()">Not now</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="stage" id="stage4">
+            <div class="finale-reveal">
+                <h1 class="mega-title gradient-text">Our Universe.</h1>
+                <p class="final-msg">I love you more than all the stars in the sky. <br><span>Welcome home, Nesya.</span></p>
+            </div>
+        </section>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
